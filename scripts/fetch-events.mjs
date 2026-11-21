@@ -20,7 +20,7 @@ const norm = s => (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, 
 
 function finish(e) {
   const known = matchVenue(e.venue);
-  if (known) Object.assign(e, { venue: known.name, city: e.city || known.city, lat: known.lat, lon: known.lon });
+  if (known) Object.assign(e, { venue: known.name, city: e.city || known.city, lat: known.lat, lon: known.lon, favVenue: !!known.fav });
   if (e.lat != null && e.lon != null) e.miles = Math.round(milesBetween(HOME, e) * 10) / 10;
   e.id = `${norm(e.artists[0] || e.name)}|${(e.date || '').slice(0, 10)}|${norm(e.venue)}`;
   return e;

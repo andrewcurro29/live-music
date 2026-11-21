@@ -173,6 +173,7 @@ function score(e) {
     }
     if (best) { s = Math.min(60, 10 + best); why = `Fits your ${label.toLowerCase()} listening`; }
   }
+  if (!s && e.favVenue) { s = 20; why = `At ${e.venue}, one of your venues`; }
   if (e.miles != null && e.miles <= walkMiles) s += 8;
   return { s, why };
 }
