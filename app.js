@@ -23,6 +23,7 @@ const settings = () => ({
   tripMiles: store.get('tripMiles') || CFG.roadTripMiles || 400,
   walkMiles: CFG.walkMiles || 1.5,
   extra: store.get('extraArtists', []),
+  genres: store.get('likedGenres', CFG.likedGenres || []),
 });
 
 // ---------- Spotify (Authorization Code + PKCE, no server) ----------
@@ -150,6 +151,23 @@ function favoriteNames() {
   return [...new Set([...extra, ...fromSpotify])];
 }
 
+// Words that signal a liked genre in feed genres, event names or artist names.
+const GENRE_WORDS = {
+  'funk': ['funk', 'soul', 'r and b', 'groove', 'brass band', 'afrobeat'],
+  'bluegrass': ['bluegrass', 'newgrass', 'string band', 'banjo', 'old time'],
+  'jam band': ['jam', 'grateful dead', 'dead and', 'phish', 'allman', 'widespread panic', 'string cheese', 'goose', 'umphrey', 'moe', 'billy strings', 'dark star', 'garcia'],
+  'rock': ['rock', 'alternative', 'indie'],
+  'folk': ['folk', 'americana', 'singer songwriter', 'acoustic', 'roots'],
+};
+function likedGenreMatch(e) {
+  const hay = ' ' + norm([...(e.genres || []), e.name, ...(e.artists || [])].join(' ')) + ' ';
+  for (const g of settings().genres) {
+    const words = GENRE_WORDS[g.toLowerCase()] || [norm(g)];
+    if (words.some(w => hay.includes(' ' + norm(w) + ' '))) return g.toLowerCase();
+  }
+  return null;
+}
+
 function score(e) {
   const { walkMiles, extra } = settings();
   const extraSet = new Set(extra.map(norm));
@@ -173,7 +191,14 @@ function score(e) {
     }
     if (best) { s = Math.min(60, 10 + best); why = `Fits your ${label.toLowerCase()} listening`; }
   }
-  if (!s && e.favVenue) { s = 20; why = `At ${e.venue}, one of your venues`; }
+  if (!s) {
+    const g = likedGenreMatch(e);
+    if (g) { s = 45; why = `${g[0].toUpperCase() + g.slice(1)}, a genre you like`; }
+  }
+  if (e.favVenue) {
+    if (!s) { s = 20; why = `At ${e.venue}, one of your venues`; }
+    else if (s < 100) { s += 10; why += ` · at ${e.venue}`; }
+  }
   if (e.miles != null && e.miles <= walkMiles) s += 8;
   return { s, why };
 }
@@ -315,6 +340,8 @@ function wire() {
   $('#redirectUri').textContent = REDIRECT;
   $('#spotifyClientId').value = s.clientId; $('#tmKey').value = s.tmKey; $('#tripMiles').value = s.tripMiles;
   $('#extraArtists').value = s.extra.join('\n');
+  $('#likedGenres').value = s.genres.join(', ');
+  $('#likedGenres').onchange = e => store.set('likedGenres', e.target.value.split(',').map(x => x.trim()).filter(Boolean));
   $('#spotifyClientId').onchange = e => store.set('spotifyClientId', e.target.value.trim());
   $('#tmKey').onchange = e => { store.set('tmKey', e.target.value.trim()); state.trips.at = 0; };
   $('#tripMiles').onchange = e => { store.set('tripMiles', +e.target.value || 400); state.trips.at = 0; };

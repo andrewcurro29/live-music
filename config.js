@@ -7,4 +7,6 @@ window.APP_CONFIG = {
   roadTripMiles: 400,
   // Anything within this distance of home counts as walkable.
   walkMiles: 1.5,
+  // Genres you both like. Shows matching these get picked even without a Spotify match.
+  likedGenres: ['funk', 'bluegrass', 'jam band', 'rock', 'folk'],
 };
