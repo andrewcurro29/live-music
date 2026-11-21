@@ -1,0 +1,24 @@
+name: Refresh listings
+on:
+  schedule:
+    - cron: '17 10 * * *'   # every morning, ~5-6 AM in Albany
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-events.mjs
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+      - name: Commit new listings
+        run: |
+          git config user.name "listings-bot"
+          git config user.email "listings-bot@users.noreply.github.com"
+          git add data/events.json
+          if ! git diff --cached --quiet; then git commit -m "Refresh listings" && git push; fi

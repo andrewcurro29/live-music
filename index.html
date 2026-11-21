@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shows</title>
+  <meta name="description" content="Live music near Albany, ranked by what you listen to.">
+  <meta name="theme-color" content="#14110f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shows">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Shows</h1>
+      <p id="subtitle" class="muted">Live music around Albany</p>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7.4-2.5a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.3 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.8 1.7 1l.3 2.5h4l.3-2.5c.6-.2 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6Z"/></svg>
+    </button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="foryou" aria-selected="true">For you</button>
+    <button role="tab" data-tab="walk">Walkable</button>
+    <button role="tab" data-tab="near">Nearby</button>
+    <button role="tab" data-tab="trips">Road trips</button>
+    <button role="tab" data-tab="saved">Saved</button>
+  </nav>
+
+  <div class="filters">
+    <select id="when" aria-label="When">
+      <option value="all">Any time</option>
+      <option value="tonight">Tonight</option>
+      <option value="weekend">This weekend</option>
+      <option value="week">Next 7 days</option>
+      <option value="month">Next 30 days</option>
+    </select>
+    <input id="q" type="search" placeholder="Search artist or venue" aria-label="Search">
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <dialog id="settings">
+    <form method="dialog" class="sheet">
+      <h2>Settings</h2>
+
+      <section>
+        <h3>Spotify</h3>
+        <p id="spotifyStatus" class="muted">Not connected.</p>
+        <label>Spotify Client ID
+          <input id="spotifyClientId" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com">
+        </label>
+        <p class="muted small">Redirect URI to add in the Spotify dashboard: <code id="redirectUri"></code></p>
+        <div class="row">
+          <button type="button" id="spotifyConnect" class="primary">Connect Spotify</button>
+          <button type="button" id="spotifyRefresh">Refresh taste</button>
+          <button type="button" id="spotifyDisconnect" class="ghost">Disconnect</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Road trips</h3>
+        <label>Ticketmaster API key
+          <input id="tmKey" autocomplete="off" spellcheck="false" placeholder="from developer.ticketmaster.com">
+        </label>
+        <p class="muted small">Used to look up tour dates for your top artists. Stays on this phone.</p>
+        <label>Will travel up to (miles)
+          <input id="tripMiles" type="number" inputmode="numeric" min="50" max="3000" step="25">
+        </label>
+      </section>
+
+      <section>
+        <h3>Extra favorites</h3>
+        <label>Artists to always watch for (one per line)
+          <textarea id="extraArtists" rows="4" placeholder="Local bands you like, or anyone Spotify misses"></textarea>
+        </label>
+      </section>
+
+      <div class="row end">
+        <button value="close" class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="date"><span class="dow"></span><span class="day"></span><span class="mon"></span></div>
+      <div class="body">
+        <h3 class="title"></h3>
+        <p class="where"></p>
+        <p class="why"></p>
+        <div class="actions">
+          <a class="tickets" target="_blank" rel="noopener">Tickets</a>
+          <button class="cal" type="button">Calendar</button>
+          <button class="save" type="button" aria-pressed="false">Save</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
