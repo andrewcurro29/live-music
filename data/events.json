@@ -1,1 +1,193 @@
-{"updated":null,"home":{"name":"Albany Med","lat":42.6527,"lon":-73.7752},"venues":[],"events":[]}
+{
+ "updated": "2026-11-29T22:42:19.735Z",
+ "home": {
+  "name": "Albany Med",
+  "lat": 42.6527,
+  "lon": -73.7752
+ },
+ "venues": [
+  {
+   "name": "Lark Hall",
+   "city": "Albany, NY",
+   "lat": 42.6539,
+   "lon": -73.7628,
+   "fav": true
+  },
+  {
+   "name": "The Egg",
+   "city": "Albany, NY",
+   "lat": 42.6513,
+   "lon": -73.7598,
+   "fav": true
+  },
+  {
+   "name": "Empire Live",
+   "city": "Albany, NY",
+   "lat": 42.6533,
+   "lon": -73.7519
+  },
+  {
+   "name": "The Hollow",
+   "city": "Albany, NY",
+   "lat": 42.6521,
+   "lon": -73.7515
+  },
+  {
+   "name": "MVP Arena",
+   "city": "Albany, NY",
+   "lat": 42.6487,
+   "lon": -73.7546,
+   "fav": true
+  },
+  {
+   "name": "Palace Theatre",
+   "city": "Albany, NY",
+   "lat": 42.6553,
+   "lon": -73.7513
+  },
+  {
+   "name": "Pauly's Hotel",
+   "city": "Albany, NY",
+   "lat": 42.6629,
+   "lon": -73.7713
+  },
+  {
+   "name": "Troy Savings Bank Music Hall",
+   "city": "Troy, NY",
+   "lat": 42.7316,
+   "lon": -73.6893,
+   "fav": true
+  },
+  {
+   "name": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "fav": true
+  },
+  {
+   "name": "Frog Alley Brewing",
+   "city": "Schenectady, NY",
+   "lat": 42.8147,
+   "lon": -73.945,
+   "fav": true
+  },
+  {
+   "name": "The Van Dyck",
+   "city": "Schenectady, NY",
+   "lat": 42.8166,
+   "lon": -73.9393,
+   "fav": true
+  },
+  {
+   "name": "Hudson Hall",
+   "city": "Hudson, NY",
+   "lat": 42.2512,
+   "lon": -73.7887,
+   "fav": true
+  },
+  {
+   "name": "Proctors",
+   "city": "Schenectady, NY",
+   "lat": 42.8136,
+   "lon": -73.9431
+  },
+  {
+   "name": "Caffè Lena",
+   "city": "Saratoga Springs, NY",
+   "lat": 43.082,
+   "lon": -73.7862
+  },
+  {
+   "name": "Putnam Place",
+   "city": "Saratoga Springs, NY",
+   "lat": 43.0826,
+   "lon": -73.7851
+  },
+  {
+   "name": "Saratoga Performing Arts Center",
+   "city": "Saratoga Springs, NY",
+   "lat": 43.0614,
+   "lon": -73.805,
+   "fav": true
+  }
+ ],
+ "events": [
+  {
+   "name": "Dar Williams",
+   "artists": [
+    "Dar Williams"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2026-12-05T20:00:00-05:00",
+   "url": "https://americanarenas.com/events/dar-williams-cohoes-saturday-december-5-2026-800-pm/",
+   "image": "https://s.americanarenas.com/media/dar-williams.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "dar williams|2026-12-05|cohoes music hall"
+  },
+  {
+   "name": "Boys Go To Jupiter",
+   "artists": [
+    "Boys Go To Jupiter"
+   ],
+   "venue": "Lark Hall",
+   "city": "Albany, NY",
+   "lat": 42.6539,
+   "lon": -73.7628,
+   "date": "2027-01-27T20:00:00-05:00",
+   "url": "https://americanarenas.com/events/boys-go-to-jupiter-albany-lark-hall-albany-wednesday-january-27-2027-8-00-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Lark Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 0.6,
+   "id": "boys go to jupiter|2027-01-27|lark hall"
+  },
+  {
+   "name": "Yacht Lobsters",
+   "artists": [
+    "Yacht Lobsters"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-02-12T19:30:00-05:00",
+   "url": "https://americanarenas.com/events/yacht-lobsters-cohoes-cohoes-music-hall-friday-february-12-2027-7-30-pm/",
+   "image": "https://s.americanarenas.com/media/yacht-lobsters.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "yacht lobsters|2027-02-12|cohoes music hall"
+  },
+  {
+   "name": "Keller Williams",
+   "artists": [
+    "Keller Williams"
+   ],
+   "venue": "Lark Hall",
+   "city": "Albany, NY",
+   "lat": 42.6539,
+   "lon": -73.7628,
+   "date": "2027-02-20T20:00:00-05:00",
+   "url": "https://americanarenas.com/events/keller-williams-albany-lark-hall-albany-saturday-february-20-2027-8-00-pm/",
+   "image": "https://s.americanarenas.com/media/keller-williams.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Lark Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 0.6,
+   "id": "keller williams|2027-02-20|lark hall"
+  }
+ ]
+}
