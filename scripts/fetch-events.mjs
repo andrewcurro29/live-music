@@ -106,7 +106,43 @@ function* walk(node) {
   if (node.itemListElement) yield* walk(node.itemListElement.map(i => i.item || i));
 }
 
+// ---------- WordPress "The Events Calendar" public REST API ----------
+const decode = t => (t || '').replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;|&rsquo;|&lsquo;/g, "'").replace(/&ndash;|&mdash;/g, '-').replace(/&nbsp;/g, ' ').trim();
+
+async function tribe(src) {
+  const out = [];
+  const start = new Date().toISOString().slice(0, 10);
+  for (let page = 1; page <= 8; page++) {
+    const u = `${src.url.replace(/\/$/, '')}/wp-json/tribe/events/v1/events?per_page=50&page=${page}&start_date=${start}`;
+    let j;
+    try {
+      const res = await fetch(u, { headers: { 'user-agent': UA, accept: 'application/json' } });
+      if (!res.ok) { if (page === 1) log(src.label, 'HTTP', res.status); break; }
+      j = await res.json();
+    } catch (err) { log(src.label, 'failed:', err.message); break; }
+    for (const ev of j.events || []) {
+      const v = Array.isArray(ev.venue) ? {} : ev.venue || {};
+      const title = decode(ev.title);
+      out.push(finish({
+        name: title, artists: [title.split(/\s+(?:w\/|with|feat\.?|featuring|\+|-|–|\|)\s+/i)[0]],
+        venue: decode(v.venue) || src.venue || '', city: [v.city, v.state || v.province].filter(Boolean).join(', '),
+        lat: v.geo_lat ? +v.geo_lat : null, lon: v.geo_lng ? +v.geo_lng : null,
+        date: ev.utc_start_date ? ev.utc_start_date.replace(' ', 'T') + 'Z' : ev.start_date,
+        url: ev.website || ev.url, image: ev.image?.url || null,
+        genres: (ev.categories || []).map(c => decode(c.name)).filter(n => !/^(music|events?|live music|concerts?)$/i.test(n)),
+        price: null, source: src.label,
+      }));
+    }
+    if (!j.next_rest_url) break;
+  }
+  log(src.label, 'events:', out.length);
+  return out;
+}
+
 async function scrape(src) {
+  if (src.type === 'tribe') return tribe(src);
   try {
     const res = await fetch(src.url, { headers: { 'user-agent': UA, accept: 'text/html' }, redirect: 'follow' });
     if (!res.ok) { log(src.label, 'HTTP', res.status); return []; }
@@ -141,7 +177,8 @@ const sources = process.env.SOURCES_JSON ? JSON.parse(process.env.SOURCES_JSON) 
 const cfg = await loadConfig();
 const lists = await Promise.all([
   ticketmaster(process.env.TM_API_KEY),
-  bandsintown(cfg.favoriteArtists || [], cfg.roadTripMiles || 400),
+  // Bandsintown blocks requests without a registered app id.
+  process.env.BIT_APP_ID ? bandsintown(cfg.favoriteArtists || [], cfg.roadTripMiles || 400) : [],
   ...sources.map(scrape),
 ]);
 const byId = new Map();

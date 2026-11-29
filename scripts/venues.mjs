@@ -30,15 +30,16 @@ export function matchVenue(name = '') {
 // Pages that list upcoming shows. The scraper reads schema.org Event data
 // (JSON-LD) from each. Add a venue's calendar URL here to include it.
 export const SCRAPE_SOURCES = [
-  { label: 'Lark Hall (AXS)', url: 'https://www.axs.com/venues/131431/lark-hall-albany-tickets', venue: 'Lark Hall' },
-  { label: 'Empire Live (AXS)', url: 'https://www.axs.com/venues/128397/empire-live-albany-tickets', venue: 'Empire Live' },
-  { label: 'Empire Underground (AXS)', url: 'https://www.axs.com/venues/130601/empire-live-underground-albany-tickets', venue: 'Empire Live' },
-  { label: 'Lark Hall (Bandsintown)', url: 'https://www.bandsintown.com/v/10210325-lark-hall', venue: 'Lark Hall' },
-  { label: 'Cohoes Music Hall (Bandsintown)', url: 'https://www.bandsintown.com/v/10009660-cohoes-music-hall', venue: 'Cohoes Music Hall' },
-  { label: 'Cohoes Music Hall (JamBase)', url: 'https://www.jambase.com/venue/cohoes-music-hall', venue: 'Cohoes Music Hall' },
-  { label: 'Frog Alley (Bandsintown)', url: 'https://www.bandsintown.com/v/10091499-frog-alley-brewing-co', venue: 'Frog Alley Brewing' },
-  { label: 'The Van Dyck (JamBase)', url: 'https://www.jambase.com/venue/the-van-dyck', venue: 'The Van Dyck' },
+  // Public event-calendar APIs (WordPress "The Events Calendar").
+  { label: '518scene', type: 'tribe', url: 'https://518scene.com' },
+  { label: 'The Cat Albany', type: 'tribe', url: 'https://thecatalbany.com' },
+  { label: 'The Egg', type: 'tribe', url: 'https://theegg.org', venue: 'The Egg' },
+  { label: 'Caffè Lena', type: 'tribe', url: 'https://www.caffelena.org', venue: 'Caffè Lena' },
+  { label: 'Hudson Hall', type: 'tribe', url: 'https://hudsonhall.org', venue: 'Hudson Hall' },
+  // Pages with schema.org Event data (JSON-LD).
   { label: 'Hudson Hall (American Arenas)', url: 'https://americanarenas.com/venue/hudson-hall/', venue: 'Hudson Hall' },
-  { label: 'Bandsintown Albany', url: 'https://www.bandsintown.com/c/albany-ny' },
+  { label: 'Lark Hall (American Arenas)', url: 'https://americanarenas.com/venue/lark-hall-albany/', venue: 'Lark Hall' },
+  { label: 'Cohoes Music Hall (American Arenas)', url: 'https://americanarenas.com/venue/cohoes-music-hall/', venue: 'Cohoes Music Hall' },
+  { label: 'Troy Music Hall', url: 'https://www.troymusichall.org/events/', venue: 'Troy Savings Bank Music Hall' },
   { label: 'Upstate Concerts Albany', url: 'https://upstateconcerts.com/albany/' },
 ];
