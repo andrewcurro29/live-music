@@ -12,9 +12,18 @@ const SCOPES = 'user-top-read user-follow-read user-read-recently-played';
 
 const state = {
   tab: 'foryou', data: { events: [], home: { lat: 42.6527, lon: -73.7752 } },
-  taste: store.get('taste'), trips: store.get('trips', { at: 0, events: [] }),
+  taste: store.get('taste') || baseTaste(), trips: store.get('trips', { at: 0, events: [] }),
   saved: new Set(store.get('saved', [])),
 };
+
+// Taste from the artist list in config.js, used until/unless Spotify login is set up.
+function baseTaste() {
+  const list = CFG.favoriteArtists || [];
+  if (!list.length) return null;
+  const artists = {};
+  list.forEach((name, i) => { artists[norm(name)] = { name, w: 6 - (5 * i) / list.length }; });
+  return { at: 0, artists, genres: {}, base: true };
+}
 
 // ---------- settings ----------
 const settings = () => ({
@@ -104,6 +113,7 @@ async function loadTaste() {
   if (results[3].status === 'fulfilled') results[3].value.artists.items.forEach(a => add(a, 1));
   if (results[4].status === 'fulfilled') results[4].value.items.forEach(it => it.track.artists.forEach(a => add(a, 0.3)));
   if (!Object.keys(artists).length) throw new Error('Spotify returned no artists');
+  for (const [k, a] of Object.entries(baseTaste()?.artists || {})) if (!artists[k]) artists[k] = a;
   const taste = { at: Date.now(), artists, genres };
   store.set('taste', taste);
   return taste;
@@ -353,7 +363,7 @@ function wire() {
     try { state.taste = await loadTaste(); await loadTrips(true); subtitle(); render(); toast('Taste refreshed.'); }
     catch (err) { toast(err.message); }
   };
-  $('#spotifyDisconnect').onclick = () => { ['spotifyToken', 'taste'].forEach(store.del); state.taste = null; subtitle(); render(); };
+  $('#spotifyDisconnect').onclick = () => { ['spotifyToken', 'taste'].forEach(store.del); state.taste = baseTaste(); subtitle(); render(); };
 }
 
 async function init() {
@@ -365,7 +375,7 @@ async function init() {
   render(); subtitle();
   try {
     const fresh = await handleRedirect();
-    if (fresh || (store.get('spotifyToken') && (!state.taste || Date.now() - state.taste.at > 7 * 864e5))) {
+    if (fresh || (store.get('spotifyToken') && (!state.taste || state.taste.base || Date.now() - state.taste.at > 7 * 864e5))) {
       state.taste = await loadTaste(); subtitle(); render();
       if (fresh) toast(`Spotify connected. Tuned to ${Object.keys(state.taste.artists).length} artists.`);
     }

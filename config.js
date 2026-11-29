@@ -9,4 +9,12 @@ window.APP_CONFIG = {
   walkMiles: 1.5,
   // Genres you both like. Shows matching these get picked even without a Spotify match.
   likedGenres: ['funk', 'bluegrass', 'jam band', 'rock', 'folk'],
+  // Your top artists, pulled from your Spotify listening (Nov 2026). Used to pick
+  // shows without needing a Spotify login, and to find tour dates for road trips.
+  favoriteArtists: [
+    'Fleetwood Mac', 'The Lumineers', 'Billy Strings', 'AJ Lee & Blue Summit', 'Neil Young',
+    'The Brothers Comatose', 'Sierra Ferrell', 'Emily Nenni', 'The Band', 'Ocie Elliott',
+    'Little Feat', 'Gregory Alan Isakov', 'Dirty Heads', 'Norah Jones', 'Bob Dylan',
+    'Dire Straits', 'Bella White', 'Dave Matthews Band', 'Slightly Stoopid', 'Fugees',
+  ],
 };

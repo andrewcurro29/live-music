@@ -61,6 +61,41 @@ async function ticketmaster(key) {
   return out;
 }
 
+// ---------- Bandsintown: tour dates for favorite artists (road trips) ----------
+async function loadConfig() {
+  const window = {};
+  new Function('window', await readFile(new URL('../config.js', import.meta.url), 'utf8'))(window);
+  return window.APP_CONFIG || {};
+}
+
+async function bandsintown(artists, maxMiles) {
+  const appId = process.env.BIT_APP_ID || 'live-music-albany';
+  const out = [];
+  for (const name of artists) {
+    try {
+      const u = `https://rest.bandsintown.com/artists/${encodeURIComponent(name).replace(/%2F/g, '%252F')}/events?app_id=${appId}`;
+      const res = await fetch(u, { headers: { accept: 'application/json', 'user-agent': UA } });
+      if (!res.ok) { log('Bandsintown', name, 'HTTP', res.status); continue; }
+      const list = await res.json();
+      if (!Array.isArray(list)) continue;
+      for (const ev of list) {
+        const v = ev.venue || {};
+        const e = finish({
+          name: ev.title || `${name} at ${v.name}`, artists: [name, ...(ev.lineup || []).filter(x => x !== name)],
+          venue: v.name || '', city: [v.city, v.region || v.country].filter(Boolean).join(', '),
+          lat: v.latitude ? +v.latitude : null, lon: v.longitude ? +v.longitude : null,
+          date: ev.datetime, url: ev.offers?.[0]?.url || ev.url, genres: [], price: null,
+          source: 'Bandsintown', trip: true,
+        });
+        if (e.miles != null && e.miles <= maxMiles) out.push(e);
+      }
+    } catch (err) { log('Bandsintown', name, 'failed:', err.message); }
+    await new Promise(r => setTimeout(r, 200));
+  }
+  log('Bandsintown tour dates in range:', out.length);
+  return out;
+}
+
 // ---------- schema.org JSON-LD scraping ----------
 function* walk(node) {
   if (Array.isArray(node)) { for (const n of node) yield* walk(n); return; }
@@ -103,11 +138,16 @@ async function scrape(src) {
 
 // ---------- main ----------
 const sources = process.env.SOURCES_JSON ? JSON.parse(process.env.SOURCES_JSON) : SCRAPE_SOURCES; // override for testing
-const lists = await Promise.all([ticketmaster(process.env.TM_API_KEY), ...sources.map(scrape)]);
+const cfg = await loadConfig();
+const lists = await Promise.all([
+  ticketmaster(process.env.TM_API_KEY),
+  bandsintown(cfg.favoriteArtists || [], cfg.roadTripMiles || 400),
+  ...sources.map(scrape),
+]);
 const byId = new Map();
 for (const e of lists.flat()) {
   if (!e.date || isNaN(Date.parse(e.date)) || Date.parse(e.date) < now - 6 * 3600e3) continue;
-  if (e.miles != null && e.miles > 80) continue;
+  if (!e.trip && e.miles != null && e.miles > 80) continue;
   const prev = byId.get(e.id);
   // Prefer the record with more detail (Ticketmaster usually has genres + price).
   if (!prev || (e.genres.length && !prev.genres.length)) byId.set(e.id, { ...prev, ...e });
