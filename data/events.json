@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:13:46.220Z",
+ "updated": "2026-12-05T11:07:35.572Z",
  "home": {
   "name": "Albany Med",
   "lat": 42.6527,
@@ -188,6 +188,25 @@
    "favVenue": true,
    "miles": 0.6,
    "id": "keller williams|2027-02-20|lark hall"
+  },
+  {
+   "name": "Fat Dog",
+   "artists": [
+    "Fat Dog"
+   ],
+   "venue": "Lark Hall",
+   "city": "Albany, NY",
+   "lat": 42.6539,
+   "lon": -73.7628,
+   "date": "2027-05-01T20:00:00-04:00",
+   "url": "https://americanarenas.com/events/fat-dog-albany-lark-hall-albany-saturday-may-1-2027-8-00-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Lark Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 0.6,
+   "id": "fat dog|2027-05-01|lark hall"
   }
  ]
 }
