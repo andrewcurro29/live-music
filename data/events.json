@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:07:35.572Z",
+ "updated": "2026-12-06T11:03:44.458Z",
  "home": {
   "name": "Albany Med",
   "lat": 42.6527,
@@ -113,25 +113,6 @@
   }
  ],
  "events": [
-  {
-   "name": "Dar Williams",
-   "artists": [
-    "Dar Williams"
-   ],
-   "venue": "Cohoes Music Hall",
-   "city": "Cohoes, NY",
-   "lat": 42.7748,
-   "lon": -73.7003,
-   "date": "2026-12-05T20:00:00-05:00",
-   "url": "https://americanarenas.com/events/dar-williams-cohoes-saturday-december-5-2026-800-pm/",
-   "image": "https://s.americanarenas.com/media/dar-williams.jpg",
-   "genres": [],
-   "price": null,
-   "source": "Cohoes Music Hall (American Arenas)",
-   "favVenue": true,
-   "miles": 9.3,
-   "id": "dar williams|2026-12-05|cohoes music hall"
-  },
   {
    "name": "Boys Go To Jupiter",
    "artists": [
