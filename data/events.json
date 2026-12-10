@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:57:57.358Z",
+ "updated": "2026-12-10T11:55:58.586Z",
  "home": {
   "name": "Albany Med",
   "lat": 42.6527,
@@ -169,6 +169,25 @@
    "favVenue": true,
    "miles": 0.6,
    "id": "keller williams|2027-02-20|lark hall"
+  },
+  {
+   "name": "Couch",
+   "artists": [
+    "Couch"
+   ],
+   "venue": "Lark Hall",
+   "city": "Albany, NY",
+   "lat": 42.6539,
+   "lon": -73.7628,
+   "date": "2027-04-14T20:00:00-04:00",
+   "url": "https://americanarenas.com/events/couch-albany-lark-hall-albany-wednesday-april-14-2027-8-00-pm/",
+   "image": "https://s.americanarenas.com/media/couch.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Lark Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 0.6,
+   "id": "couch|2027-04-14|lark hall"
   },
   {
    "name": "Fat Dog",
