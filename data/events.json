@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:03:21.641Z",
+ "updated": "2026-12-30T17:40:55.999Z",
  "home": {
   "name": "Albany Med",
   "lat": 42.6527,
@@ -133,6 +133,82 @@
    "id": "completely unchained|2027-01-08|cohoes music hall"
   },
   {
+   "name": "A Man Named Cash - Tribute to Johnny Cash",
+   "artists": [
+    "A Man Named Cash - Tribute to Johnny Cash"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-01-15T19:30:00-05:00",
+   "url": "https://americanarenas.com/events/a-man-named-cash-tribute-to-johnny-cash-cohoes-cohoes-music-hall-friday-january-15-2027-7-30-pm/",
+   "image": "https://s.americanarenas.com/media/a-man-named-cash-tribute-to-johnny-cash.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "a man named cash tribute to johnny cash|2027-01-15|cohoes music hall"
+  },
+  {
+   "name": "Harvest and Rust - Tribute to Neil Young",
+   "artists": [
+    "Harvest and Rust - Tribute to Neil Young"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-01-16T19:30:00-05:00",
+   "url": "https://americanarenas.com/events/harvest-and-rust-tribute-to-neil-young-cohoes-cohoes-music-hall-saturday-january-16-2027-7-30-pm/",
+   "image": "https://s.americanarenas.com/media/harvest-and-rust-tribute-to-neil-young.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "harvest and rust tribute to neil young|2027-01-16|cohoes music hall"
+  },
+  {
+   "name": "Progeny",
+   "artists": [
+    "Progeny"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-01-22T19:30:00-05:00",
+   "url": "https://americanarenas.com/events/progeny-cohoes-cohoes-music-hall-friday-january-22-2027-7-30-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "progeny|2027-01-22|cohoes music hall"
+  },
+  {
+   "name": "Run Rabbit Run - Tribute to Pink Floyd",
+   "artists": [
+    "Run Rabbit Run - Tribute to Pink Floyd"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-01-23T19:00:00-05:00",
+   "url": "https://americanarenas.com/events/run-rabbit-run-tribute-to-pink-floyd-cohoes-cohoes-music-hall-saturday-january-23-2027-7-00-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "run rabbit run tribute to pink floyd|2027-01-23|cohoes music hall"
+  },
+  {
    "name": "Boys Go To Jupiter",
    "artists": [
     "Boys Go To Jupiter"
@@ -150,6 +226,25 @@
    "favVenue": true,
    "miles": 0.6,
    "id": "boys go to jupiter|2027-01-27|lark hall"
+  },
+  {
+   "name": "The Woman in Black",
+   "artists": [
+    "The Woman in Black"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-01-29T19:30:00-05:00",
+   "url": "https://americanarenas.com/events/the-woman-in-black-cohoes-cohoes-music-hall-friday-january-29-2027-7-30-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "the woman in black|2027-01-29|cohoes music hall"
   },
   {
    "name": "The Woman in Black",
@@ -323,6 +418,25 @@
    "id": "thunderbeard tribute to zz top|2027-04-02|cohoes music hall"
   },
   {
+   "name": "Toys in the Attic",
+   "artists": [
+    "Toys In The Attic"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-04-09T19:30:00-04:00",
+   "url": "https://americanarenas.com/events/toys-in-the-attic-cohoes-cohoes-music-hall-friday-april-9-2027-7-30-pm/",
+   "image": null,
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "toys in the attic|2027-04-09|cohoes music hall"
+  },
+  {
    "name": "Couch",
    "artists": [
     "Couch"
@@ -340,6 +454,25 @@
    "favVenue": true,
    "miles": 0.6,
    "id": "couch|2027-04-14|lark hall"
+  },
+  {
+   "name": "Fleetwood Macked - Tribute to Fleetwood Mac",
+   "artists": [
+    "Fleetwood Macked - Tribute to Fleetwood Mac"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-04-16T19:30:00-04:00",
+   "url": "https://americanarenas.com/events/fleetwood-macked-tribute-to-fleetwood-mac-cohoes-cohoes-music-hall-friday-april-16-2027-7-30-pm/",
+   "image": "https://s.americanarenas.com/media/fleetwood-macked.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "fleetwood macked tribute to fleetwood mac|2027-04-16|cohoes music hall"
   },
   {
    "name": "The Furious Bongos - Frank Zappa Tribute",
@@ -399,6 +532,25 @@
    "id": "total mass retain yes tribute band|2027-04-30|cohoes music hall"
   },
   {
+   "name": "Sweet Baby James - James Taylor Tribute",
+   "artists": [
+    "Sweet Baby James - James Taylor Tribute"
+   ],
+   "venue": "Cohoes Music Hall",
+   "city": "Cohoes, NY",
+   "lat": 42.7748,
+   "lon": -73.7003,
+   "date": "2027-05-01T19:30:00-04:00",
+   "url": "https://americanarenas.com/events/sweet-baby-james-james-taylor-tribute-cohoes-cohoes-music-hall-saturday-may-1-2027-7-30-pm/",
+   "image": "https://s.americanarenas.com/media/sweet-baby-james-james-taylor-tribute.jpg",
+   "genres": [],
+   "price": null,
+   "source": "Cohoes Music Hall (American Arenas)",
+   "favVenue": true,
+   "miles": 9.3,
+   "id": "sweet baby james james taylor tribute|2027-05-01|cohoes music hall"
+  },
+  {
    "name": "Fat Dog",
    "artists": [
     "Fat Dog"
@@ -416,25 +568,6 @@
    "favVenue": true,
    "miles": 0.6,
    "id": "fat dog|2027-05-01|lark hall"
-  },
-  {
-   "name": "Rael - The Music of Genesis",
-   "artists": [
-    "Rael - The Music of Genesis"
-   ],
-   "venue": "Cohoes Music Hall",
-   "city": "Cohoes, NY",
-   "lat": 42.7748,
-   "lon": -73.7003,
-   "date": "2027-05-22T19:30:00-04:00",
-   "url": "https://americanarenas.com/events/rael-the-music-of-genesis-cohoes-cohoes-music-hall-saturday-may-22-2027-7-30-pm/",
-   "image": "https://s.americanarenas.com/media/rael-the-music-of-genesis.jpg",
-   "genres": [],
-   "price": null,
-   "source": "Cohoes Music Hall (American Arenas)",
-   "favVenue": true,
-   "miles": 9.3,
-   "id": "rael the music of genesis|2027-05-22|cohoes music hall"
   }
  ]
 }
